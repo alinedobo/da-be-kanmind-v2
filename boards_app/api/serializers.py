@@ -6,7 +6,7 @@ from user_auth_app.api.serializers import UserSerializer
 class BoardSerializer(serializers.ModelSerializer):
     member_count = serializers.SerializerMethodField()
     owner_id = serializers.IntegerField(read_only=True)
-    members = serializers.PrimaryKeyRelatedField(many=True, queryset=User.objects.all())
+    members = serializers.PrimaryKeyRelatedField(many=True, queryset=User.objects.all(), write_only=True)
     
     class Meta:
         model = Board
