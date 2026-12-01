@@ -6,7 +6,8 @@ from django.db.models import Count
 
 
 class BoardsList(generics.ListCreateAPIView):
-    queryset = Board.objects.all().annotate(member_count=Count('members'))
+    queryset = Board.objects.all()
+    #.annotate(member_count=Count('members'))
     serializer_class = BoardSerializer
     permission_classes = [IsAuthenticated]
 
