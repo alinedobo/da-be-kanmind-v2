@@ -50,6 +50,7 @@ INSTALLED_APPS = [
     'rest_framework.authtoken',
     'corsheaders',
     'user_auth_app',
+    'boards_app',
 ]
 
 MIDDLEWARE = [
