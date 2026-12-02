@@ -7,12 +7,13 @@ from django.contrib.auth import authenticate
 class UserSerializer(serializers.ModelSerializer):
     password = serializers.CharField(write_only=True)
     repeated_password = serializers.CharField(write_only=True)
-    fullname = serializers.CharField(required=True)
-    username = serializers.CharField(required=False)
+    # fullname = serializers.CharField(required=True)
+    fullname = serializers.CharField(source='first_name', required=True)
+    # username = serializers.CharField(required=False)
 
     class Meta:
         model = User
-        fields = ['id', 'fullname', 'email', 'password', 'repeated_password', 'username']
+        fields = ['id', 'fullname', 'email', 'password', 'repeated_password'] # , 'username'
         extra_kwargs = {
             'password': {
                 'write_only': True
@@ -36,7 +37,7 @@ class UserSerializer(serializers.ModelSerializer):
 
         account = User(
             email=self.validated_data['email'], 
-            first_name=self.validated_data['fullname'],
+            first_name=self.validated_data['first_name'],
             username= self.validated_data['email'],
             password=self.validated_data['password']
             )
