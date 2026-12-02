@@ -10,6 +10,7 @@ class Task(models.Model):
     class Status(models.TextChoices):
         TODO = 'to-do', 'To-do'
         IN_PROGRESS = 'in-progress', 'In-progress'
+        REVIEW = 'review', 'Review'
         DONE = 'done', 'Done'
 
     status = models.CharField(
