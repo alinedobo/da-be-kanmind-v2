@@ -1,4 +1,5 @@
 from django.db import models
+from django.db.models import SET_NULL, CASCADE
 from django.contrib.auth.models import User
 from boards_app.models import Board
 
@@ -6,6 +7,18 @@ class Task(models.Model):
     title = models.CharField(max_length=255)
     description = models.TextField(max_length=500)
     board = models.ForeignKey(Board, on_delete=models.CASCADE, related_name='tasks')
+    assignee = models.ForeignKey(
+        User, 
+        related_name='assigned_to', 
+        on_delete=models.SET_NULL,
+        blank=True,
+        null=True)
+    reviewer = models.ForeignKey(
+        User, 
+        related_name='reviewing', 
+        on_delete=models.SET_NULL,
+        blank=True,
+        null=True)
 
     class Status(models.TextChoices):
         TODO = 'to-do', 'To-do'
