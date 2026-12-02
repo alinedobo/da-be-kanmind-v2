@@ -2,19 +2,28 @@ from rest_framework import serializers
 from boards_app.models import Board
 from django.contrib.auth.models import User
 from user_auth_app.api.serializers import UserSerializer
+from task_app.models import Task
 
 class BoardSerializer(serializers.ModelSerializer):
     member_count = serializers.SerializerMethodField()
     owner_id = serializers.IntegerField(read_only=True)
     members = serializers.PrimaryKeyRelatedField(many=True, queryset=User.objects.all(), write_only=True)
     ticket_count = serializers.SerializerMethodField()
+    tasks_to_do_count = serializers.SerializerMethodField()
+    tasks_high_prio_count = serializers.SerializerMethodField()
     
     class Meta:
         model = Board
-        fields = ['id', 'title', 'member_count', 'owner_id', 'members', 'ticket_count']
+        fields = ['id', 'title', 'member_count', 'owner_id', 'members', 'ticket_count', 'tasks_to_do_count', 'tasks_high_prio_count']
 
     def get_member_count(self, obj):
         return obj.members.count()
 
     def get_ticket_count(self, obj):
         return obj.tasks.count()
+
+    def get_tasks_to_do_count(self, obj):
+        return obj.tasks.filter(status=Task.Status.TODO).count()
+
+    def get_tasks_high_prio_count(self, obj):
+        return obj.tasks.filter(priority=Task.Priority.HIGH).count()
