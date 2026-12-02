@@ -11,7 +11,7 @@ class TasksList(generics.ListCreateAPIView):
     permission_classes = [IsAuthenticated]
 
     def perform_create(self, serializer):
-        serializer.save(assignee=self.request.user)
+        serializer.save(created_by=self.request.user)
 
 
 class TasksAssignedToMe(generics.ListAPIView):

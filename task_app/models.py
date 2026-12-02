@@ -19,13 +19,18 @@ class Task(models.Model):
         on_delete=models.SET_NULL,
         blank=True,
         null=True)
+    due_date = models.DateField(blank=True, null=True)
+    created_by = models.ForeignKey(
+        User, 
+        related_name='tasks_created',
+        null=True, 
+        on_delete=models.SET_NULL)
 
     class Status(models.TextChoices):
         TODO = 'to-do', 'To-do'
         IN_PROGRESS = 'in-progress', 'In-progress'
         REVIEW = 'review', 'Review'
         DONE = 'done', 'Done'
-
     status = models.CharField(
         max_length=20,
         choices=Status.choices,
@@ -36,7 +41,6 @@ class Task(models.Model):
         LOW = 'low', 'Low'
         MEDIUM = 'medium', 'Medium'
         HIGH = 'high', 'High'
-
     priority = models.CharField(
         max_length=10,
         choices=Priority.choices,
