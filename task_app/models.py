@@ -2,7 +2,29 @@ from django.db import models
 from django.contrib.auth.models import User
 from boards_app.models import Board
 
-# Create your models here.
 class Task(models.Model):
     title = models.CharField(max_length=255)
+    description = models.TextField(max_length=500)
     board = models.ForeignKey(Board, on_delete=models.CASCADE, related_name='tasks')
+
+    class Status(models.TextChoices):
+        TODO = 'to-do', 'To-do'
+        IN_PROGRESS = 'in-progress', 'In-progress'
+        DONE = 'done', 'Done'
+
+    status = models.CharField(
+        max_length=20,
+        choices=Status.choices,
+        default=Status.TODO,
+        )
+
+    class Priority(models.TextChoices):
+        LOW = 'low', 'Low'
+        MEDIUM = 'medium', 'Medium'
+        HIGH = 'high', 'High'
+
+    priority = models.CharField(
+        max_length=10,
+        choices=Priority.choices,
+        default=Priority.LOW
+    )
