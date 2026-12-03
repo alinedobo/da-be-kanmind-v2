@@ -21,3 +21,12 @@ class TasksAssignedToMe(generics.ListAPIView):
     def get_queryset(self):
         user = self.request.user
         return user.assigned_to.all()
+
+
+class TasksForMyReview(generics.ListAPIView):
+    serializer_class = TaskSerializer
+    permission_classes = [IsAuthenticated]
+
+    def get_queryset(self):
+        user = self.request.user
+        return user.reviewing.all()
