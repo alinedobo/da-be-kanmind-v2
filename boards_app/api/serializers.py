@@ -3,6 +3,7 @@ from boards_app.models import Board
 from django.contrib.auth.models import User
 from user_auth_app.api.serializers import UserSerializer
 from task_app.models import Task
+from task_app.api.serializers import TaskSerializer, BoardTaskSerializer
 
 class BoardSerializer(serializers.ModelSerializer):
     member_count = serializers.SerializerMethodField()
@@ -27,3 +28,13 @@ class BoardSerializer(serializers.ModelSerializer):
 
     def get_tasks_high_prio_count(self, obj):
         return obj.tasks.filter(priority=Task.Priority.HIGH).count()
+
+
+class IndividualBoardSerializer(serializers.ModelSerializer):
+    tasks = BoardTaskSerializer(many=True, read_only=True)
+    members = UserSerializer(many=True, read_only=True)
+    owner_id = serializers.IntegerField(read_only=True)
+
+    class Meta:
+        model = Board
+        fields = ['id', 'title', 'members', 'owner_id', 'tasks']

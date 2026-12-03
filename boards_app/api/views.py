@@ -1,6 +1,7 @@
 from rest_framework import generics
 from boards_app.models import Board
-from .serializers import BoardSerializer
+from .serializers import BoardSerializer, IndividualBoardSerializer
+from .permissions import IsOwnerOrMember
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from django.db.models import Count, Q
 
@@ -15,3 +16,9 @@ class BoardsList(generics.ListCreateAPIView):
 
     def perform_create(self, serializer):
         serializer.save(owner=self.request.user)
+
+
+class IndividualBoard(generics.RetrieveUpdateDestroyAPIView):
+    queryset = Board.objects.all()
+    serializer_class = IndividualBoardSerializer
+    permission_classes = [IsAuthenticated & IsOwnerOrMember]
