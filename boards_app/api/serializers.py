@@ -38,3 +38,11 @@ class IndividualBoardSerializer(serializers.ModelSerializer):
     class Meta:
         model = Board
         fields = ['id', 'title', 'members', 'owner_id', 'tasks']
+
+
+class PatchIndividualBoardSerializer(IndividualBoardSerializer):
+    members = serializers.PrimaryKeyRelatedField(many=True, queryset=User.objects.all())
+
+    class Meta:
+        model = Board
+        fields = ['id', 'title', 'members', 'owner_id', 'tasks']

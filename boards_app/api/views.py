@@ -1,6 +1,6 @@
 from rest_framework import generics
 from boards_app.models import Board
-from .serializers import BoardSerializer, IndividualBoardSerializer
+from .serializers import BoardSerializer, IndividualBoardSerializer, PatchIndividualBoardSerializer
 from .permissions import IsOwnerOrMember
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from django.db.models import Count, Q
@@ -22,3 +22,8 @@ class IndividualBoard(generics.RetrieveUpdateDestroyAPIView):
     queryset = Board.objects.all()
     serializer_class = IndividualBoardSerializer
     permission_classes = [IsAuthenticated & IsOwnerOrMember]
+
+    def get_serializer_class(self):
+        if self.request.method == 'PATCH':
+            return PatchIndividualBoardSerializer
+        return IndividualBoardSerializer
