@@ -22,6 +22,7 @@ class IndividualBoard(generics.RetrieveUpdateDestroyAPIView):
     queryset = Board.objects.all()
     serializer_class = IndividualBoardSerializer
     permission_classes = [IsAuthenticated & IsOwnerOrMember]
+    http_method_names = ['get', 'delete', 'patch']
 
     def get_serializer_class(self):
         if self.request.method == 'PATCH':

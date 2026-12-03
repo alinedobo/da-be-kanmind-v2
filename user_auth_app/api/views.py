@@ -25,7 +25,6 @@ class RegistrationView(APIView):
                 'fullname': saved_account.first_name,
                 'email': saved_account.email,
                 'user_id': saved_account.id,
-                'username': saved_account.username
                 }
             return Response(data, status=status.HTTP_201_CREATED)
         

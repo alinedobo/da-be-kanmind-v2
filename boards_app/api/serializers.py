@@ -41,8 +41,10 @@ class IndividualBoardSerializer(serializers.ModelSerializer):
 
 
 class PatchIndividualBoardSerializer(IndividualBoardSerializer):
-    members = serializers.PrimaryKeyRelatedField(many=True, queryset=User.objects.all())
-
+    members = serializers.PrimaryKeyRelatedField(many=True, queryset=User.objects.all(), write_only=True)
+    members_data = UserSerializer(source='members', read_only=True, many=True)
+    owner_data = UserSerializer(source='owner', read_only=True)
+    
     class Meta:
         model = Board
-        fields = ['id', 'title', 'members', 'owner_id', 'tasks']
+        fields = ['id', 'title', 'owner_data', 'members_data']
