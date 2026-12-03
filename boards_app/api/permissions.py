@@ -5,4 +5,6 @@ class IsOwnerOrMember(BasePermission):
         if request.method == 'DELETE':
             return request.user == obj.owner # or request.user.is_superuser
         else:
-            return request.user == obj.owner or obj.members.filter(id=request.user.id).exists()
+            is_user_owner = request.user == obj.owner
+            is_user_member = obj.members.filter(id=request.user.id).exists()
+            return is_user_owner or is_user_member
