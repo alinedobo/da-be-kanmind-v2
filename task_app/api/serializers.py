@@ -3,11 +3,13 @@ from task_app.models import Task, Comment
 from django.contrib.auth.models import User
 from user_auth_app.api.serializers import UserSerializer
 
+
 class TaskSerializer(serializers.ModelSerializer):
     assignee = UserSerializer(read_only=True)
     assignee_id = serializers.PrimaryKeyRelatedField(queryset=User.objects.all(), write_only=True, source='assignee', required=False, allow_null=True)
     reviewer = UserSerializer(read_only=True)
     reviewer_id = serializers.PrimaryKeyRelatedField(queryset=User.objects.all(), write_only=True, source='reviewer', required=False, allow_null=True)
+    comments_count = serializers.SerializerMethodField()
     
     class Meta:
         model = Task
@@ -22,13 +24,17 @@ class TaskSerializer(serializers.ModelSerializer):
             'assignee_id',
             'reviewer',
             'reviewer_id',
-            'due_date'
+            'due_date',
+            'comments_count'
             ]
 
     def validate(self, attrs):
         board = attrs['board']
         self.check_membership(board, attrs)
         return attrs
+
+    def get_comments_count(self, obj):
+        return obj.comments.count()
 
     def check_membership(self, board, attrs):
         assignee = attrs.get('assignee')
@@ -64,6 +70,7 @@ class TaskPatchingSerializer(TaskSerializer):
         self.check_membership(board, attrs)
         return attrs
 
+
 class BoardTaskSerializer(TaskSerializer):
     class Meta:
         model = Task
@@ -75,7 +82,8 @@ class BoardTaskSerializer(TaskSerializer):
             'priority',
             'assignee', 
             'reviewer',
-            'due_date'
+            'due_date',
+            'comments_count'
             ]
 
 
