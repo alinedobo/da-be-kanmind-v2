@@ -14,3 +14,7 @@ __pycache__
 db.sqlite3
 media/
 static/
+
+# Misc
+Progress_and_Remaining-Tasks_202612031745.md
+Progress_and_Remaining-Tasks_202612041430.md
