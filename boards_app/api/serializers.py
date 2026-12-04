@@ -47,4 +47,4 @@ class PatchIndividualBoardSerializer(IndividualBoardSerializer):
     
     class Meta:
         model = Board
-        fields = ['id', 'title', 'owner_data', 'members_data']
+        fields = ['id', 'title', 'owner_data', 'members_data', 'members']

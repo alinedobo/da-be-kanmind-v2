@@ -27,24 +27,44 @@ class TaskSerializer(serializers.ModelSerializer):
 
     def validate(self, attrs):
         board = attrs['board']
+        self.check_membership(board, attrs)
+        return attrs
+
+    def check_membership(self, board, attrs):
         assignee = attrs.get('assignee')
         reviewer = attrs.get('reviewer')
-
         if assignee is not None and not board.members.filter(id=assignee.id).exists():
             raise serializers.ValidationError(
                 {'assignee_id': 'The assignee must be a member of the board'}
-            )
-        
+                )
         if reviewer is not None and not board.members.filter(id=reviewer.id).exists():
             raise serializers.ValidationError(
                 {'reviewer_id': 'The reviewer must be a member of the board'}
-            )
-        
-        return attrs
+                )
+
+
+class TaskPatchingSerializer(TaskSerializer):
+    class Meta:
+        model = Task
+        fields = [
+            'id',
+            'title',
+            'description',
+            'status',
+            'priority',
+            'assignee',
+            'assignee_id',
+            'reviewer',
+            'reviewer_id',
+            'due_date'
+            ]
     
+    def validate(self, attrs):
+        board = self.instance.board
+        self.check_membership(board, attrs)
+        return attrs
 
 class BoardTaskSerializer(TaskSerializer):
-    
     class Meta:
         model = Task
         fields = [

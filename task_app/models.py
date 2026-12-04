@@ -26,6 +26,9 @@ class Task(models.Model):
         null=True, 
         on_delete=models.SET_NULL)
 
+    def get_board(self):
+        return self.board
+    
     class Status(models.TextChoices):
         TODO = 'to-do', 'To-do'
         IN_PROGRESS = 'in-progress', 'In-progress'
@@ -55,4 +58,9 @@ class Comment(models.Model):
             null=True, 
             on_delete=models.SET_NULL)
     content = models.TextField(max_length=300)
-    task = models.ForeignKey(Task, related_name='comments', on_delete=models.CASCADE)
+    task = models.ForeignKey(Task,
+                            related_name='comments',
+                            on_delete=models.CASCADE)
+
+    def get_board(self):
+        return self.task.get_board()

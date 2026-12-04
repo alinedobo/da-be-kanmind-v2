@@ -25,3 +25,11 @@ class CanCommentTask(BasePermission):
         is_user_owner = board.owner == request.user
         is_user_member = board.members.filter(id=request.user.id).exists()
         return is_user_owner or is_user_member
+
+
+class IsTaskCreator(BasePermission):
+    def has_permission(self, request, view):
+        task = get_object_or_404(Task, pk=view.kwargs['task_id'])
+        return task.created_by == request.user
+
+

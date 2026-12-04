@@ -4,6 +4,7 @@ from .serializers import BoardSerializer, IndividualBoardSerializer, PatchIndivi
 from .permissions import IsOwnerOrMember
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from django.db.models import Count, Q
+from core.permissions import IsBoardMember, IsBoardOwner
 
 
 class BoardsList(generics.ListCreateAPIView):
@@ -21,7 +22,7 @@ class BoardsList(generics.ListCreateAPIView):
 class IndividualBoard(generics.RetrieveUpdateDestroyAPIView):
     queryset = Board.objects.all()
     serializer_class = IndividualBoardSerializer
-    permission_classes = [IsAuthenticated & IsOwnerOrMember]
+    permission_classes = [IsAuthenticated & (IsBoardOwner | IsBoardMember)]
     http_method_names = ['get', 'delete', 'patch']
 
     def get_serializer_class(self):
