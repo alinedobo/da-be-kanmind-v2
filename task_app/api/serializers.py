@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from task_app.models import Task
+from task_app.models import Task, Comment
 from django.contrib.auth.models import User
 from user_auth_app.api.serializers import UserSerializer
 
@@ -57,3 +57,11 @@ class BoardTaskSerializer(TaskSerializer):
             'reviewer',
             'due_date'
             ]
+
+
+class CommentSerializer(serializers.ModelSerializer):
+    author = serializers.CharField(source='author.first_name', read_only=True, allow_null=True)
+
+    class Meta:
+        model = Comment
+        fields = ['id', 'created_at', 'author', 'content']

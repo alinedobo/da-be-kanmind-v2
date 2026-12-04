@@ -10,6 +10,7 @@ from django.core.validators import validate_email
 from django.core.exceptions import ValidationError
 
 
+
 class RegistrationView(APIView):
     permission_classes = [AllowAny]
 
@@ -33,6 +34,7 @@ class RegistrationView(APIView):
             return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 
+
 class CustomLoginView(ObtainAuthToken):
     permission_classes = [AllowAny]
 
@@ -54,6 +56,7 @@ class CustomLoginView(ObtainAuthToken):
 
         else:
             return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
 
 
 class EmailCheckView(APIView):

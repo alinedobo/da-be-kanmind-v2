@@ -44,10 +44,12 @@ class UserSerializer(serializers.ModelSerializer):
         return account
 
 
+
 class CheckUserByEmailSerializer(UserSerializer):
     class Meta:
         model = User
         fields = ['id', 'email', 'fullname']
+
 
 
 class CustomLoginSerializer(serializers.Serializer):

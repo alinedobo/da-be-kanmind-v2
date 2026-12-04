@@ -46,3 +46,13 @@ class Task(models.Model):
         choices=Priority.choices,
         default=Priority.LOW
     )
+
+
+class Comment(models.Model):
+    created_at = models.DateTimeField(auto_now_add=True)
+    author = models.ForeignKey(User, 
+            related_name='comments_written',
+            null=True, 
+            on_delete=models.SET_NULL)
+    content = models.TextField(max_length=300)
+    task = models.ForeignKey(Task, related_name='comments', on_delete=models.CASCADE)
