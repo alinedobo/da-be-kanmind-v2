@@ -1,3 +1,15 @@
 from django.contrib import admin
 
-# Register your models here.
+from task_app.models import Comment, Task
+
+
+class TaskAdmin(admin.ModelAdmin):
+    list_display = ['title', 'assignee', 'reviewer']
+
+
+class CommentAdmin(admin.ModelAdmin):
+    list_display = ['author', 'created_at']
+
+
+admin.site.register(Task, TaskAdmin)
+admin.site.register(Comment, CommentAdmin)

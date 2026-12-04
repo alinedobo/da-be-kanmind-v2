@@ -5,7 +5,8 @@ from rest_framework.permissions import IsAuthenticated
 from task_app.models import Task
 
 from .permissions import (
-    CanCommentTask, CanCreateTask, IsCommentAuthor, IsTaskBoardOwner, IsTaskBoardMember, IsTaskCreator 
+    CanCommentTask, CanCreateTask, IsCommentAuthor, IsTaskBoardMember,
+    IsTaskBoardOwner, IsTaskCreator
 )
 from .serializers import (
     CommentSerializer, TaskPatchingSerializer, TaskSerializer

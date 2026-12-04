@@ -10,6 +10,10 @@ from .serializers import (
 )
 
 class BoardsList(generics.ListCreateAPIView):
+    """
+    View that shows the list of all boards.
+    Also allows to create a new board.
+    """
     serializer_class = BoardSerializer
     permission_classes = [IsAuthenticated]
 
@@ -22,6 +26,10 @@ class BoardsList(generics.ListCreateAPIView):
 
 
 class IndividualBoard(generics.RetrieveUpdateDestroyAPIView):
+    """
+    View that shows an idividual board based on ID.
+    Also allows to patch certain fields of said board like 'members'.
+    """
     queryset = Board.objects.all()
     serializer_class = IndividualBoardSerializer
     permission_classes = [IsAuthenticated & (IsBoardOwner | IsBoardMember)]

@@ -5,6 +5,7 @@ from boards_app.models import Board
 
 from ..models import Task
 
+
 class CanCreateTask(BasePermission):
     def has_permission(self, request, view):
         board_id = request.data.get('board')
@@ -33,6 +34,7 @@ class IsTaskCreator(BasePermission):
     def has_permission(self, request, view):
         task = get_object_or_404(Task, pk=view.kwargs['task_id'])
         return task.created_by == request.user
+
 
 class IsCommentAuthor(BasePermission):
     def has_object_permission(self, request, view, obj):

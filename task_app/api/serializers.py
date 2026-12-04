@@ -1,7 +1,7 @@
 from django.contrib.auth.models import User
 from rest_framework import serializers
 
-from task_app.models import Task, Comment
+from task_app.models import Comment, Task
 from user_auth_app.api.serializers import UserSerializer
 
 
