@@ -1,14 +1,16 @@
+from django.contrib.auth.models import User
+from django.core.exceptions import ValidationError
+from django.core.validators import validate_email
 from rest_framework import status
+from rest_framework.authtoken.models import Token
+from rest_framework.authtoken.views import ObtainAuthToken
+from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
-from .serializers import UserSerializer, CustomLoginSerializer, CheckUserByEmailSerializer
-from rest_framework.permissions import AllowAny, IsAuthenticated
-from rest_framework.authtoken.views import ObtainAuthToken
-from rest_framework.authtoken.models import Token
-from django.contrib.auth.models import User
-from django.core.validators import validate_email
-from django.core.exceptions import ValidationError
 
+from .serializers import (
+    CheckUserByEmailSerializer, CustomLoginSerializer, EmailQuerySerializer, UserSerializer
+)
 
 
 class RegistrationView(APIView):
@@ -31,18 +33,19 @@ class RegistrationView(APIView):
         
         else:
             data=serializer.errors
-            return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
-
+            return Response(serializer.errors,
+                            status=status.HTTP_400_BAD_REQUEST)
 
 
 class CustomLoginView(ObtainAuthToken):
     permission_classes = [AllowAny]
 
     def post(self, request):
-        serializer = CustomLoginSerializer(data=request.data, context={'request': request})
+        serializer = CustomLoginSerializer(
+            data=request.data,
+            context={'request': request})
 
         data = {}
-
         if serializer.is_valid():
             user = serializer.validated_data['user']
             token, created = Token.objects.get_or_create(user=user)
@@ -53,38 +56,22 @@ class CustomLoginView(ObtainAuthToken):
                 'user_id': user.id
             }
             return Response(data)
-
         else:
             return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
-
 
 
 class EmailCheckView(APIView):
     permission_classes = [IsAuthenticated]
 
     def get(self, request):
-        email = request.query_params.get('email')
-
-        if not email:
-            return Response(
-                {'error': 'A valid email is required.'},
-                status=status.HTTP_400_BAD_REQUEST,
-            )
-
+        serializer = EmailQuerySerializer(data=request.query_params)
+        if not serializer.is_valid():
+            return Response(status=status.HTTP_400_BAD_REQUEST)
         try:
-            validate_email(email)
-        except ValidationError:
-            return Response(
-                {'error': 'A valid email is required.'},
-                status=status.HTTP_400_BAD_REQUEST,
-            )
-
-        try: 
-            user = User.objects.get(email=email)
+            user = User.objects.get(email=serializer.validated_data['email'])
         except User.DoesNotExist:
             return Response(
                 {'error': 'User not found.'},
                 status=status.HTTP_404_NOT_FOUND,
             )
-
         return Response(CheckUserByEmailSerializer(user).data)

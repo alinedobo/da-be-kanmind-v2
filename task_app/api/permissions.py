@@ -1,7 +1,9 @@
 from django.shortcuts import get_object_or_404
 from rest_framework.permissions import BasePermission
+
 from boards_app.models import Board
-from ..models import Task, Comment
+
+from ..models import Task
 
 class CanCreateTask(BasePermission):
     def has_permission(self, request, view):
@@ -37,3 +39,11 @@ class IsCommentAuthor(BasePermission):
         return obj.author == request.user
 
 
+class IsTaskBoardOwner(BasePermission):
+    def has_object_permission(self, request, view, obj):
+        return obj.board.owner == request.user
+
+
+class IsTaskBoardMember(BasePermission):
+    def has_object_permission(self, request, view, obj):
+        return obj.board.members.filter(id=request.user.id).exists()

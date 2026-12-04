@@ -25,9 +25,6 @@ class Task(models.Model):
         related_name='tasks_created',
         null=True, 
         on_delete=models.SET_NULL)
-
-    def get_board(self):
-        return self.board
     
     class Status(models.TextChoices):
         TODO = 'to-do', 'To-do'
@@ -61,6 +58,3 @@ class Comment(models.Model):
     task = models.ForeignKey(Task,
                             related_name='comments',
                             on_delete=models.CASCADE)
-
-    def get_board(self):
-        return self.task.get_board()

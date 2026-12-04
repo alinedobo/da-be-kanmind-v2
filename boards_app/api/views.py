@@ -1,10 +1,13 @@
-from rest_framework import generics
-from boards_app.models import Board
-from .serializers import BoardSerializer, IndividualBoardSerializer, PatchIndividualBoardSerializer
-from rest_framework.permissions import IsAuthenticated
 from django.db.models import Q
-from core.permissions import IsBoardMember, IsBoardOwner
+from rest_framework import generics
+from rest_framework.permissions import IsAuthenticated
 
+from boards_app.models import Board
+
+from .permissions import IsBoardMember, IsBoardOwner
+from .serializers import (
+    BoardSerializer, IndividualBoardSerializer, PatchIndividualBoardSerializer
+)
 
 class BoardsList(generics.ListCreateAPIView):
     serializer_class = BoardSerializer

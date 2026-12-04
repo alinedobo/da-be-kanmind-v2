@@ -1,14 +1,25 @@
-from rest_framework import serializers
-from task_app.models import Task, Comment
 from django.contrib.auth.models import User
+from rest_framework import serializers
+
+from task_app.models import Task, Comment
 from user_auth_app.api.serializers import UserSerializer
 
 
 class TaskSerializer(serializers.ModelSerializer):
     assignee = UserSerializer(read_only=True)
-    assignee_id = serializers.PrimaryKeyRelatedField(queryset=User.objects.all(), write_only=True, source='assignee', required=False, allow_null=True)
+    assignee_id = serializers.PrimaryKeyRelatedField(
+        queryset=User.objects.all(),
+        write_only=True,
+        source='assignee',
+        required=False,
+        allow_null=True)
     reviewer = UserSerializer(read_only=True)
-    reviewer_id = serializers.PrimaryKeyRelatedField(queryset=User.objects.all(), write_only=True, source='reviewer', required=False, allow_null=True)
+    reviewer_id = serializers.PrimaryKeyRelatedField(
+        queryset=User.objects.all(),
+        write_only=True,
+        source='reviewer',
+        required=False,
+        allow_null=True)
     comments_count = serializers.SerializerMethodField()
     
     class Meta:
@@ -88,7 +99,10 @@ class BoardTaskSerializer(TaskSerializer):
 
 
 class CommentSerializer(serializers.ModelSerializer):
-    author = serializers.CharField(source='author.first_name', read_only=True, allow_null=True)
+    author = serializers.CharField(
+        source='author.first_name',
+        read_only=True,
+        allow_null=True)
 
     class Meta:
         model = Comment
