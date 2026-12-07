@@ -31,11 +31,13 @@ class UserSerializer(serializers.ModelSerializer):
                 )
         return data
 
+    def validate_email(self, value):
+        if User.objects.filter(email=value).exists():
+            raise serializers.ValidationError('email already exists')
+        return value
+
     def save(self):
         pw = self.validated_data['password']
-
-        if User.objects.filter(email=self.validated_data['email']).exists():
-            raise serializers.ValidationError('email already exists')
 
         account = User(
             email=self.validated_data['email'],
