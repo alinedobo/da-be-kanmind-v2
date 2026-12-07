@@ -97,6 +97,10 @@ class TaskPatchingSerializer(TaskSerializer):
             ]
 
     def validate(self, attrs):
+        if 'board' in self.initial_data:
+            raise serializers.ValidationError(
+                {'board': 'The board of a task cannot be changed.'}
+            )
         board = self.instance.board
         self.check_membership(board, attrs)
         return attrs
