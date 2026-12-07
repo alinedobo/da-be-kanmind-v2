@@ -9,6 +9,7 @@ from .serializers import (
     BoardSerializer, IndividualBoardSerializer, PatchIndividualBoardSerializer
 )
 
+
 class BoardsList(generics.ListCreateAPIView):
     """
     View that shows the list of all boards.
@@ -18,7 +19,9 @@ class BoardsList(generics.ListCreateAPIView):
     permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
-        queryset = Board.objects.filter(Q(owner=self.request.user) | Q(members=self.request.user)).distinct()
+        queryset = Board.objects.filter(Q(
+            owner=self.request.user) | Q(
+                members=self.request.user)).distinct()
         return queryset
 
     def perform_create(self, serializer):

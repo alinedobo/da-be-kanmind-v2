@@ -13,9 +13,10 @@ class Task(models.Model):
     """
     title = models.CharField(max_length=255)
     description = models.TextField(max_length=500)
-    board = models.ForeignKey(Board,
-                            on_delete=models.CASCADE,
-                            related_name='tasks')
+    board = models.ForeignKey(
+        Board,
+        on_delete=models.CASCADE,
+        related_name='tasks')
     assignee = models.ForeignKey(
         User,
         related_name='assigned_to',
@@ -45,7 +46,7 @@ class Task(models.Model):
         choices=Status.choices,
         default=Status.TODO,
         )
-    
+
     class Priority(models.TextChoices):
         LOW = 'low', 'Low'
         MEDIUM = 'medium', 'Medium'
@@ -67,23 +68,26 @@ class Task(models.Model):
 
 class Comment(models.Model):
     """
-    Model for the comments objects containing all the fields saved in the DB.
-    created_at, author and task are generated automatically upon creation.
+    Model for the comments objects containing all the fields
+    saved in the DB. created_at, author and task are generated
+    automatically upon creation.
     """
     created_at = models.DateTimeField(auto_now_add=True)
-    author = models.ForeignKey(User, 
-            related_name='comments_written',
-            null=True, 
-            on_delete=models.SET_NULL)
+    author = models.ForeignKey(
+        User,
+        related_name='comments_written',
+        null=True,
+        on_delete=models.SET_NULL)
     content = models.TextField(max_length=300)
-    task = models.ForeignKey(Task,
-                            related_name='comments',
-                            on_delete=models.CASCADE)
+    task = models.ForeignKey(
+        Task,
+        related_name='comments',
+        on_delete=models.CASCADE)
 
     class Meta:
         ordering = ['created_at']
         verbose_name = 'Comment'
         verbose_name_plural = 'Comments'
-    
+
     def __str__(self):
         return self.content[:30]

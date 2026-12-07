@@ -26,7 +26,7 @@ class TaskSerializer(serializers.ModelSerializer):
         required=False,
         allow_null=True)
     comments_count = serializers.SerializerMethodField()
-    
+
     class Meta:
         model = Task
         fields = [
@@ -62,11 +62,13 @@ class TaskSerializer(serializers.ModelSerializer):
         """
         assignee = attrs.get('assignee')
         reviewer = attrs.get('reviewer')
-        if assignee is not None and not board.members.filter(id=assignee.id).exists():
+        if assignee is not None and not board.members.filter(
+            id=assignee.id).exists():
             raise serializers.ValidationError(
                 {'assignee_id': 'The assignee must be a member of the board'}
                 )
-        if reviewer is not None and not board.members.filter(id=reviewer.id).exists():
+        if reviewer is not None and not board.members.filter(
+            id=reviewer.id).exists():
             raise serializers.ValidationError(
                 {'reviewer_id': 'The reviewer must be a member of the board'}
                 )
@@ -78,6 +80,7 @@ class TaskPatchingSerializer(TaskSerializer):
     of the patch method. Uses the same user validation
     mehtod to if a user is elligibel to be assignee or reviewer.
     """
+
     class Meta:
         model = Task
         fields = [
@@ -92,7 +95,7 @@ class TaskPatchingSerializer(TaskSerializer):
             'reviewer_id',
             'due_date'
             ]
-    
+
     def validate(self, attrs):
         board = self.instance.board
         self.check_membership(board, attrs)
@@ -104,15 +107,16 @@ class BoardTaskSerializer(TaskSerializer):
     Serializer used to display a task on the GET method
     for a board, field 'board' is redundant and therefore removed.
     """
+
     class Meta:
         model = Task
         fields = [
-            'id', 
+            'id',
             'title',
             'description',
             'status',
             'priority',
-            'assignee', 
+            'assignee',
             'reviewer',
             'due_date',
             'comments_count'

@@ -10,8 +10,15 @@ class Board(models.Model):
     """
 
     title = models.CharField(max_length=255)
-    owner = models.ForeignKey(User, on_delete=models.CASCADE, related_name='boards')
-    members = models.ManyToManyField(User, related_name='board_membership')
+    owner = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='boards'
+        )
+    members = models.ManyToManyField(
+        User,
+        related_name='board_membership'
+        )
 
     class Meta:
         ordering = ['id']

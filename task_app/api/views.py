@@ -26,7 +26,7 @@ class CreateTaskView(generics.CreateAPIView):
 
 class TasksAssignedToMe(generics.ListAPIView):
     """
-    List view that show the filter query of 
+    List view that show the filter query of
     all tasks assigned to the logged-in user.
     """
     serializer_class = TaskSerializer
@@ -40,7 +40,7 @@ class TasksAssignedToMe(generics.ListAPIView):
 
 class TasksForMyReview(generics.ListAPIView):
     """
-    List view that show the filter query of 
+    List view that show the filter query of
     all tasks assigned to the logged-in user for review.
     """
     serializer_class = TaskSerializer
@@ -48,7 +48,7 @@ class TasksForMyReview(generics.ListAPIView):
 
     def get_queryset(self):
         """
-        Query to filter all tasks assigned for review 
+        Query to filter all tasks assigned for review
         to the logged-in user.
         """
         user = self.request.user
@@ -64,7 +64,9 @@ class TaskCommentsView(generics.ListCreateAPIView):
     permission_classes = [IsAuthenticated & CanCommentTask]
 
     def get_queryset(self):
-        """Filters all comments related to a tasks and shows them chronologically."""
+        """
+        Filters all comments related to a tasks
+        and shows them chronologically."""
         task = get_object_or_404(Task, pk=self.kwargs['task_id'])
         return task.comments.order_by('created_at')
 
@@ -98,8 +100,8 @@ class IndividualTaskView(generics.RetrieveUpdateDestroyAPIView):
 
 
 class IndividualComment(generics.DestroyAPIView):
-    """View that display a single comment based on the id of the task it's
-    related too and its own comment_id.
+    """View that display a single comment based on the
+    id of the task it's related too and its own comment_id.
     Delete request can only be performed by the comment author.
     """
     lookup_url_kwarg = 'comment_id'

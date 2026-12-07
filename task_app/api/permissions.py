@@ -16,11 +16,12 @@ class CanCreateTask(BasePermission):
 
         if board_id is None or not str(board_id).isdigit():
             return True
-        
+
         board = get_object_or_404(Board, pk=board_id)
 
         is_user_owner = board.owner == request.user
-        is_user_member = board.members.filter(id=request.user.id).exists()
+        is_user_member = board.members.filter(
+            id=request.user.id).exists()
         return is_user_owner or is_user_member
 
 

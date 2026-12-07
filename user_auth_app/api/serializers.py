@@ -2,6 +2,7 @@ from django.contrib.auth import authenticate
 from django.contrib.auth.models import User
 from rest_framework import serializers
 
+
 class UserSerializer(serializers.ModelSerializer):
     password = serializers.CharField(write_only=True)
     repeated_password = serializers.CharField(write_only=True)
@@ -9,7 +10,13 @@ class UserSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = User
-        fields = ['id', 'fullname', 'email', 'password', 'repeated_password']
+        fields = [
+            'id',
+            'fullname',
+            'email',
+            'password',
+            'repeated_password'
+            ]
         extra_kwargs = {
             'password': {
                 'write_only': True
@@ -18,7 +25,9 @@ class UserSerializer(serializers.ModelSerializer):
 
     def validate(self, data):
         if data['password'] != data['repeated_password']:
-            raise serializers.ValidationError({"password": "Passwords do not match."})
+            raise serializers.ValidationError(
+                {"password": "Passwords do not match."}
+                )
         return data
 
     def save(self):
@@ -26,15 +35,17 @@ class UserSerializer(serializers.ModelSerializer):
         repeated_pw = self.validated_data['repeated_password']
 
         if pw != repeated_pw:
-            raise serializers.ValidationError({'error': "passwords don't match"})
+            raise serializers.ValidationError(
+                {'error': "passwords don't match"}
+                )
 
         if User.objects.filter(email=self.validated_data['email']).exists():
             raise serializers.ValidationError('email already exists')
 
         account = User(
-            email=self.validated_data['email'], 
+            email=self.validated_data['email'],
             first_name=self.validated_data['first_name'],
-            username= self.validated_data['email'],
+            username=self.validated_data['email'],
             password=self.validated_data['password']
             )
         account.set_password(pw)
@@ -47,9 +58,14 @@ class EmailQuerySerializer(serializers.Serializer):
 
 
 class CheckUserByEmailSerializer(UserSerializer):
+
     class Meta:
         model = User
-        fields = ['id', 'email', 'fullname']
+        fields = [
+            'id',
+            'email',
+            'fullname'
+            ]
 
 
 class CustomLoginSerializer(serializers.Serializer):

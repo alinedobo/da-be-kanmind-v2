@@ -29,7 +29,7 @@ class RegistrationView(APIView):
                 'user_id': saved_account.id,
                 }
             return Response(data, status=status.HTTP_201_CREATED)
-        
+
         else:
             data=serializer.errors
             return Response(serializer.errors,
@@ -56,7 +56,8 @@ class CustomLoginView(ObtainAuthToken):
             }
             return Response(data)
         else:
-            return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+            return Response(serializer.errors,
+                            status=status.HTTP_400_BAD_REQUEST)
 
 
 class EmailCheckView(APIView):
@@ -67,7 +68,8 @@ class EmailCheckView(APIView):
         if not serializer.is_valid():
             return Response(status=status.HTTP_400_BAD_REQUEST)
         try:
-            user = User.objects.get(email=serializer.validated_data['email'])
+            user = User.objects.get(
+                email=serializer.validated_data['email'])
         except User.DoesNotExist:
             return Response(
                 {'error': 'User not found.'},
