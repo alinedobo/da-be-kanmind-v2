@@ -48,6 +48,22 @@ Generate a new secret key (Linux/macOS use `python3`, Windows uses `python`):
 python3 -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
 ```
 
+### Admin Superuser
+
+Create an admin account to use the Django admin site at `http://127.0.0.1:8000/admin/`.
+
+**Linux / macOS**
+```bash
+python3 manage.py createsuperuser
+```
+
+**Windows (PowerShell)**
+```powershell
+python manage.py createsuperuser
+```
+
+Enter a username, an email and a password when prompted.
+
 ### Authentication
 
 Register or log in to receive a token, then send it with every other request:
