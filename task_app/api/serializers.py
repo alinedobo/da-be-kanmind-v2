@@ -6,6 +6,11 @@ from user_auth_app.api.serializers import UserSerializer
 
 
 class TaskSerializer(serializers.ModelSerializer):
+    """
+    Base serializer for the task objects. Contains fields
+    that are provided in the requests, some filled on object
+    creation and some calculated fields.
+    """
     assignee = UserSerializer(read_only=True)
     assignee_id = serializers.PrimaryKeyRelatedField(
         queryset=User.objects.all(),
@@ -40,6 +45,10 @@ class TaskSerializer(serializers.ModelSerializer):
             ]
 
     def validate(self, attrs):
+        """
+        Validates if a user is member of the board before
+        being assigned as assignee or reviewer of a task.
+        """
         board = attrs['board']
         self.check_membership(board, attrs)
         return attrs
@@ -48,6 +57,9 @@ class TaskSerializer(serializers.ModelSerializer):
         return obj.comments.count()
 
     def check_membership(self, board, attrs):
+        """
+        Checks if a user is member of a specific board.
+        """
         assignee = attrs.get('assignee')
         reviewer = attrs.get('reviewer')
         if assignee is not None and not board.members.filter(id=assignee.id).exists():
@@ -61,6 +73,11 @@ class TaskSerializer(serializers.ModelSerializer):
 
 
 class TaskPatchingSerializer(TaskSerializer):
+    """
+    Serializer that is limited to fields that are part
+    of the patch method. Uses the same user validation
+    mehtod to if a user is elligibel to be assignee or reviewer.
+    """
     class Meta:
         model = Task
         fields = [
@@ -83,6 +100,10 @@ class TaskPatchingSerializer(TaskSerializer):
 
 
 class BoardTaskSerializer(TaskSerializer):
+    """
+    Serializer used to display a task on the GET method
+    for a board, field 'board' is redundant and therefore removed.
+    """
     class Meta:
         model = Task
         fields = [
@@ -99,6 +120,11 @@ class BoardTaskSerializer(TaskSerializer):
 
 
 class CommentSerializer(serializers.ModelSerializer):
+    """
+    Base serializer for comments. The Author fields is
+    filled upon object creation with the user's first-name
+    i.e. fullname.
+    """
     author = serializers.CharField(
         source='author.first_name',
         read_only=True,

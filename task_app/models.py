@@ -5,6 +5,12 @@ from boards_app.models import Board
 
 
 class Task(models.Model):
+    """
+    Model for the tasks objects containing all the fields saved in the DB.
+    Does not contain any of the calculated fields like "comments_count".
+    created_by is generated automatically upon creation and is only used
+    for permission checks.
+    """
     title = models.CharField(max_length=255)
     description = models.TextField(max_length=500)
     board = models.ForeignKey(Board,
@@ -60,6 +66,10 @@ class Task(models.Model):
 
 
 class Comment(models.Model):
+    """
+    Model for the comments objects containing all the fields saved in the DB.
+    created_at, author and task are generated automatically upon creation.
+    """
     created_at = models.DateTimeField(auto_now_add=True)
     author = models.ForeignKey(User, 
             related_name='comments_written',
