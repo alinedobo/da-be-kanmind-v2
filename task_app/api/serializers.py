@@ -58,7 +58,8 @@ class TaskSerializer(serializers.ModelSerializer):
 
     def check_membership(self, board, attrs):
         """
-        Checks if a user is member of a specific board.
+        Checks if a user is member of a specific board
+        in order to be assigned as assignee or reviewer.
         """
         assignee = attrs.get('assignee')
         reviewer = attrs.get('reviewer')
@@ -69,7 +70,7 @@ class TaskSerializer(serializers.ModelSerializer):
                         'The assignee must be a member of the board'
                         })
         if reviewer is not None:
-            if board.members.filter(id=reviewer.id).exists():
+            if not board.members.filter(id=reviewer.id).exists():
                 raise serializers.ValidationError({
                     'reviewer_id':
                     'The reviewer must be a member of the board'})
