@@ -8,7 +8,7 @@ from ..models import Task
 
 class CanCreateTask(BasePermission):
     """
-    Permission that allows only board owners and board members
+    Permission that allows only board members
     to create new tasks on the board.
     """
     def has_permission(self, request, view):
@@ -19,10 +19,7 @@ class CanCreateTask(BasePermission):
 
         board = get_object_or_404(Board, pk=board_id)
 
-        is_user_owner = board.owner == request.user
-        is_user_member = board.members.filter(
-            id=request.user.id).exists()
-        return is_user_owner or is_user_member
+        return board.members.filter(id=request.user.id).exists()
 
 
 class CanCommentTask(BasePermission):
