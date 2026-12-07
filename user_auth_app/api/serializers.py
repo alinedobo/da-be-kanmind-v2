@@ -33,12 +33,6 @@ class UserSerializer(serializers.ModelSerializer):
 
     def save(self):
         pw = self.validated_data['password']
-        repeated_pw = self.validated_data['repeated_password']
-
-        if pw != repeated_pw:
-            raise serializers.ValidationError(
-                {'error': "passwords don't match"}
-                )
 
         if User.objects.filter(email=self.validated_data['email']).exists():
             raise serializers.ValidationError('email already exists')
@@ -47,7 +41,6 @@ class UserSerializer(serializers.ModelSerializer):
             email=self.validated_data['email'],
             first_name=self.validated_data['first_name'],
             username=self.validated_data['email'],
-            password=self.validated_data['password']
             )
         account.set_password(pw)
         account.save()
