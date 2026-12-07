@@ -7,6 +7,7 @@ class UserSerializer(serializers.ModelSerializer):
     password = serializers.CharField(write_only=True)
     repeated_password = serializers.CharField(write_only=True)
     fullname = serializers.CharField(source='first_name', required=True)
+    email = serializers.EmailField(allow_blank=False)
 
     class Meta:
         model = User
