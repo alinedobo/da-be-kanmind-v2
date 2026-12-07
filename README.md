@@ -1,6 +1,6 @@
 # Kanmind Backend
 
-REST API for Kanmind, a Kanban-style project management tool. Users register, create boards, invite members and manage tasks and comments on those boards. Built with Django and Django REST Framework, it is meant to be consumed by a separate frontend.
+REST API for Kanmind, a Kanban-style project management tool. Users register, create boards, invite members and manage tasks and comments on those boards. Built with Django and Django REST Framework, it is meant to be consumed by a separate frontend: https://github.com/Developer-Akademie-Backendkurs/project.KanMind.
 
 ## Quickstart
 
